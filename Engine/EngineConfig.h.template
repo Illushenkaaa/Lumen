@@ -1,0 +1,5 @@
+#pragma once
+#define Engine_VERSION_MAJOR @Lumen_VERSION_MAJOR@
+#define Engine_VERSION_MINOR @Lumen_VERSION_MINOR@
+#define Engine_VERSION_PATCH @Lumen_VERSION_PATCH@
+#define Engine_VERSION_STRING "@Lumen_VERSION@"
