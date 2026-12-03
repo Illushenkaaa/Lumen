@@ -1,16 +1,20 @@
 #include "Core/Engine.h"
 
+#include "Log/Log.h"
+
+LUMEN_DEFINE_LOG_CATEGORY_STATIC(LogEngine)
+
 using namespace Lumen;
 
 Engine::Engine()
 {
-    std::cout << "Engine initialized!" << std::endl;
+    LUMEN_LOG(LogEngine, Display, "Engine initialized!");
     m_initialized = true;
 }
 
 Engine::~Engine()
 {
-    std::cout << "Engine terminated!" << std::endl;
+    LUMEN_LOG(LogEngine, Display, "Engine terminated!");
     m_initialized = false;
 }
 

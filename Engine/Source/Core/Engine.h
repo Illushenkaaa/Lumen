@@ -4,6 +4,7 @@
 
 namespace Lumen
 {
+
 class Engine final : NonCopyable, NonMovable
 {
 public:
@@ -15,4 +16,5 @@ public:
 private:
     bool m_initialized{false};
 };
+
 }  // namespace Lumen

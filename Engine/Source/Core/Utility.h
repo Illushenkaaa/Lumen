@@ -26,3 +26,5 @@ protected:
 };
 
 }  // namespace Lumen
+
+#define LUMEN_PLATFORM_BREAK() __debugbreak()
