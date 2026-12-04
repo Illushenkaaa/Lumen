@@ -1,6 +1,6 @@
 # common options ->
 project(LumenEngine VERSION 1.0.0)
-configure_file(EngineConfig.h.template ${CMAKE_CURRENT_SOURCE_DIR}/Source/EngineConfig.h)
+configure_file(EngineConfig.h.template ${CMAKE_CURRENT_SOURCE_DIR}/Source/Runtime/EngineConfig.h)
 
 # target ->
 file(GLOB_RECURSE LUMEN_ENGINE_SOURCES CONFIGURE_DEPENDS
@@ -28,10 +28,11 @@ endif()
 
 # tests ->
 set(LUMEN_ENGINE_TEST_RUNNER_SOURCES
+	Tests/AssertTests.cpp
 	Tests/LogTests.cpp
 )
 
 add_executable(LumenEngineTestRunner ${LUMEN_ENGINE_TEST_RUNNER_SOURCES})
 find_package(GTest CONFIG REQUIRED)
-target_link_libraries(LumenEngineTestRunner PRIVATE LumenEngine gtest::gtest)
+target_link_libraries(LumenEngineTestRunner PRIVATE LumenEngine GTest::gtest_main)
 set_target_properties(LumenEngineTestRunner PROPERTIES FOLDER "Engine")

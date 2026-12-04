@@ -3,14 +3,14 @@
 
 using namespace Lumen;
 
-TEST(LogConcepts, ValidVerbosityLevel)
+TEST(Log, ValidVerbosityLevel)
 {
     EXPECT_TRUE(ValidVerbosityLevel<LogVerbosity::NoLogging>);
     EXPECT_TRUE(ValidVerbosityLevel<LogVerbosity::Fatal>);
     EXPECT_FALSE(ValidVerbosityLevel<static_cast<LogVerbosity>(255)>);
 }
 
-TEST(LogConcepts, ValidLogCategory)
+TEST(Log, ValidLogCategory)
 {
     EXPECT_TRUE(ValidLogCategory<LogCategory>);
     EXPECT_TRUE(ValidLogCategory<const LogCategory&>);

@@ -4,7 +4,6 @@
 #include <memory>
 #include <source_location>
 #include <concepts>
-#include <type_traits>
 #include <format>
 
 #include "Core/Utility.h"
@@ -74,16 +73,16 @@ concept ValidLogCategory = std::convertible_to<T, LogCategory>;
     const Lumen::LogCategory logName(#logName);   \
     }
 
-#define LUMEN_LOG_IMPL(categoryName, verbosity, showLocation, ...)                                                                                                 \
-    do                                                                                                                                                             \
-    {                                                                                                                                                              \
-        if constexpr (Lumen::LogVerbosity::verbosity >= Lumen::c_minVerbosity && Lumen::LogVerbosity::verbosity <= Lumen::c_maxVerbosity)                          \
-        {                                                                                                                                                          \
+#define LUMEN_LOG_IMPL(categoryName, verbosity, showLocation, ...)                                                                                            \
+    do                                                                                                                                                        \
+    {                                                                                                                                                         \
+        if constexpr (Lumen::LogVerbosity::verbosity >= Lumen::c_minVerbosity && Lumen::LogVerbosity::verbosity <= Lumen::c_maxVerbosity)                     \
+        {                                                                                                                                                     \
             static_assert(Lumen::ValidVerbosityLevel<Lumen::LogVerbosity::verbosity>, "Verbosity must be one of: NoLogging, Display, Warning, Error, Fatal"); \
-            static_assert(Lumen::ValidLogCategory<decltype(categoryName)>, "Category must be convertible to LogCategory");                                                \
-            Lumen::Log::getInstance().log(categoryName, Lumen::LogVerbosity::verbosity, std::format(__VA_ARGS__), showLocation);                                   \
-        }                                                                                                                                                          \
+            static_assert(Lumen::ValidLogCategory<decltype(categoryName)>, "Category must be convertible to LogCategory");                                    \
+            Lumen::Log::getInstance().log(categoryName, Lumen::LogVerbosity::verbosity, std::format(__VA_ARGS__), showLocation);                              \
+        }                                                                                                                                                     \
     } while (0)
 
 #define LUMEN_LOG(categoryName, verbosity, ...) LUMEN_LOG_IMPL(categoryName, verbosity, false, __VA_ARGS__)
-#define LUMEN_LOG_DEBUG(categoryName, verbosity, ...) LUMEN_LOG_IMPL(categoryName, verbosity, true, __VA_ARGS__)
+#define LUMEN_LOG_VERBOSE(categoryName, verbosity, ...) LUMEN_LOG_IMPL(categoryName, verbosity, true, __VA_ARGS__)
