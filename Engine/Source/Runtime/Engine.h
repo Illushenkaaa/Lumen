@@ -1,6 +1,9 @@
 #pragma once
 
-#include "Core/Utility.h"
+#include "Utility/ForwardDeclarations.h"
+#include "Utility/ClassHelpers.h"
+
+#include <memory>
 
 namespace Lumen
 {
@@ -14,6 +17,7 @@ public:
     void run();
 
 private:
+    std::unique_ptr<IWindowManager> m_windowManager;
     bool m_initialized{false};
 };
 

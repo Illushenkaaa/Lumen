@@ -1,10 +1,10 @@
 #pragma once
 
-#include "Log/Log.h"
+#include "Core/Log/Log.h"
 
 LUMEN_DEFINE_LOG_CATEGORY_STATIC(LogAssert)
 
-// Can be used in Debug/Release mode.
+// Can be used in Debug/Release mode
 #define LUMEN_ASSERT(expr, message)                                                            \
     do                                                                                         \
     {                                                                                          \
@@ -14,7 +14,7 @@ LUMEN_DEFINE_LOG_CATEGORY_STATIC(LogAssert)
         }                                                                                      \
     } while (0)
 
-// Only for Debug mode.
+// Only for Debug mode
 #ifndef NDEBUG
 #define LUMEN_ASSERT_DEBUG(expr, message) LUMEN_ASSERT(expr, message)
 #else

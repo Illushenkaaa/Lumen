@@ -1,13 +1,13 @@
 #pragma once
 
-#include <string>
-#include <memory>
-#include <source_location>
+#include "Utility/ClassHelpers.h"
+#include "Core/Types.h"
+
 #include <concepts>
 #include <format>
-
-#include "Core/Utility.h"
-#include "Core/Types.h"
+#include <memory>
+#include <source_location>
+#include <string>
 
 namespace Lumen
 {

@@ -22,6 +22,12 @@ setup_precompiled_headers(
 find_package(spdlog CONFIG REQUIRED)
 target_link_libraries(LumenEngine PRIVATE spdlog::spdlog)
 
+if(LUMEN_USE_GLFW)
+	find_package(glfw3 CONFIG REQUIRED)
+	target_link_libraries(LumenEngine PRIVATE glfw)
+	target_compile_definitions(LumenEngine PRIVATE LUMEN_USE_GLFW)
+endif()
+
 if(MSVC)
 	source_group(TREE "${CMAKE_CURRENT_SOURCE_DIR}" FILES ${LUMEN_ENGINE_SOURCES})
 endif()
@@ -30,9 +36,10 @@ endif()
 set(LUMEN_ENGINE_TEST_RUNNER_SOURCES
 	Tests/AssertTests.cpp
 	Tests/LogTests.cpp
+	Tests/WindowTests.cpp
 )
 
 add_executable(LumenEngineTestRunner ${LUMEN_ENGINE_TEST_RUNNER_SOURCES})
 find_package(GTest CONFIG REQUIRED)
-target_link_libraries(LumenEngineTestRunner PRIVATE LumenEngine GTest::gtest_main)
+target_link_libraries(LumenEngineTestRunner PRIVATE LumenEngine gtest::gtest)
 set_target_properties(LumenEngineTestRunner PROPERTIES FOLDER "Engine")

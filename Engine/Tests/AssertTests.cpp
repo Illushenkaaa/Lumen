@@ -1,4 +1,5 @@
-#include "Core/Assert.h"
+#include "Core/Asserts.h"
+
 #include <gtest/gtest.h>
 
 TEST(Assert, BreaksOnFalseCondition)

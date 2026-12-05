@@ -1,5 +1,7 @@
-#include "Log/Log.h"
+#include "Core/Log/Log.h"
+
 #include <gtest/gtest.h>
+#include <string>
 
 using namespace Lumen;
 

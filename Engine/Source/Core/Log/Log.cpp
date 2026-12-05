@@ -1,8 +1,9 @@
-#include "Log/Log.h"
+#include "Core/Log/Log.h"
+#include "Utility/ClassHelpers.h"
+#include "Core/Asserts.h"
 
-#include "spdlog/spdlog.h"
-#include "spdlog/sinks/stdout_color_sinks.h"
-#include <unordered_map>
+#include <spdlog/logger.h>
+#include <spdlog/sinks/stdout_color_sinks.h>
 
 using namespace Lumen;
 
@@ -30,7 +31,10 @@ public:
 
     void log(LogVerbosity verbosity, const std::string& message) const
     {
-        const auto spdLevel = c_verbosityMap.at(verbosity);
+        const auto it = c_verbosityMap.find(verbosity);
+        LUMEN_ASSERT(it != c_verbosityMap.end(), "Unknown verbosity level");
+
+        const auto spdLevel = it->second;
         if (m_consoleLogger->should_log(spdLevel))
         {
             m_consoleLogger->log(spdLevel, message);
